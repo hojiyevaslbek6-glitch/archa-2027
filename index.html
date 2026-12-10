@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aslbekning archasi... 🎄 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Deep winter night sky gradient (#0c1e3a to #142c52) and base typography */
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 78% 14%, rgba(253, 230, 138, 0.16) 0%, rgba(20, 44, 82, 0) 42%),
+        radial-gradient(circle at 22% 24%, rgba(125, 211, 252, 0.1) 0%, rgba(12, 30, 58, 0) 48%),
+        linear-gradient(180deg, #0c1e3a 0%, #102546 52%, #142c52 100%);
+      color: #f8fafc;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+    }
+
+    @keyframes ornamentSway {
+      0%, 100% {
+        transform: translate(-50%, -50%) rotate(-2.4deg);
+      }
+      50% {
+        transform: translate(-50%, -50%) rotate(2.4deg);
+      }
+    }
+
+    @keyframes starPulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.75));
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.08);
+        filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.96));
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .night-star {
+      position: absolute;
+      border-radius: 9999px;
+      background: #ffffff;
+      pointer-events: none;
+      animation: starTwinkle var(--twinkleDur, 3.2s) ease-in-out infinite;
+      animation-delay: var(--twinkleDelay, 0s);
+    }
+
+    .tree-zoom-wrapper {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+
+    .tree-ornament {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      animation: ornamentSway var(--swayDur, 4.2s) ease-in-out infinite;
+      animation-delay: var(--swayDelay, 0s);
+      cursor: pointer;
+      z-index: 12;
+      transition: filter 0.18s ease;
+    }
+
+    .tree-ornament:hover {
+      filter: brightness(1.12);
+      z-index: 20;
+    }
+
+    .tree-top-star {
+      position: absolute;
+      left: 50%;
+      top: 11.5%;
+      z-index: 16;
+      cursor: pointer;
+      animation: starPulse 3.2s ease-in-out infinite;
+    }
+
+    .dialog-card {
+      animation: popIn 0.2s ease-out forwards;
+    }
+
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.06);
+      border-radius: 9999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.42);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-amber-300 selection:text-slate-900">
+  <!-- Continuous gentle falling snow canvas -->
+  <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+  <!-- Winter night sky: twinkling stars, subtle starlight rays, and glowing crescent moon -->
+  <div id="skyStars" class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <!-- Subtle starlight rays -->
+    <svg
+      class="w-full h-full absolute inset-0 opacity-20"
+      viewBox="0 0 800 900"
+      fill="none"
+      aria-hidden="true"
+    >
+      <line x1="650" y1="90" x2="410" y2="390" stroke="url(#rayGrad)" stroke-width="1.4" />
+      <line x1="650" y1="90" x2="540" y2="460" stroke="url(#rayGrad)" stroke-width="1.1" />
+      <line x1="650" y1="90" x2="730" y2="410" stroke="url(#rayGrad)" stroke-width="1.2" />
+      <line x1="170" y1="160" x2="360" y2="380" stroke="url(#rayGrad)" stroke-width="1" />
+      <defs>
+        <linearGradient id="rayGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Glowing crescent moon in the upper right -->
+    <svg
+      class="w-12 h-12 sm:w-14 sm:h-14 absolute top-16 right-4 sm:top-20 sm:right-10 drop-shadow-[0_0_18px_rgba(253,230,138,0.75)]"
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M44 41.5C32.4 41.5 23 32.1 23 20.5C23 15.8 24.5 11.4 27.1 7.9C17.9 9.5 11 17.5 11 27.1C11 37.8 19.7 46.5 30.4 46.5C39.2 46.5 46.6 40.6 48.9 32.6C47.4 38.1 45.8 41.5 44 41.5Z"
+        fill="#FDE68A"
+      />
+    </svg>
+  </div>
+
+  <!-- Top bar with title, "🌐 UZ" badge, and audio toggle ("🔊" / "🔇") -->
+  <header class="relative z-30 w-full max-w-2xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2">
+    <button
+      id="langBadgeBtn"
+      type="button"
+      class="px-3.5 py-2 rounded-full bg-slate-900/80 hover:bg-slate-900 active:scale-95 backdrop-blur-md border border-white/15 text-xs font-extrabold text-sky-200 flex items-center gap-1.5 shadow-lg transition shrink-0"
+    >
+      <span>🌐</span>
+      <span>UZ</span>
+    </button>
+
+    <h1 class="text-sm sm:text-base font-black text-white text-center truncate tracking-tight">
+      Aslbekning archasi... 🎄 2027
+    </h1>
+
+    <button
+      id="soundToggleBtn"
+      type="button"
+      aria-label="Yangi yil ohangi va qoʻngʻiroqchalar"
+      class="w-10 h-10 rounded-full bg-slate-900/80 hover:bg-slate-900 active:scale-95 backdrop-blur-md border border-white/15 text-rose-300 flex items-center justify-center text-base shadow-lg transition shrink-0"
+      title="Yangi yil ohangi va qoʻngʻiroqchalar"
+    >
+      <span id="soundIcon">🔇</span>
+    </button>
+  </header>
+
+  <!-- Main application container -->
+  <main class="relative z-30 flex-1 w-full max-w-2xl mx-auto px-3 sm:px-5 pb-6 flex flex-col">
+    <!-- Festive banner card -->
+    <div class="mx-auto w-full max-w-md rounded-2xl bg-gradient-to-b from-rose-500 to-red-600 px-5 py-3.5 text-center shadow-[0_12px_28px_rgba(225,29,72,0.42)] border border-rose-300/30 mb-2">
+      <div class="text-lg sm:text-2xl font-black text-white tracking-tight leading-tight">
+        Aslbekning archasi... 🎄
+      </div>
+      <div class="text-sm sm:text-base font-extrabold text-amber-100 mt-0.5">
+        2027
+      </div>
+    </div>
+
+    <!-- Centerpiece layered silver-grey pine tree stage -->
+    <section class="relative w-full flex-1 min-h-[370px] sm:min-h-[420px] flex items-center justify-center">
+      <!-- Floating "👥" counter badge -->
+      <button
+        id="communityPillBtn"
+        type="button"
+        class="absolute left-1 bottom-3 z-20 px-4 py-2.5 rounded-full bg-slate-900/80 hover:bg-slate-900 active:scale-95 border border-white/15 text-sky-300 font-extrabold text-sm flex items-center gap-2 shadow-xl transition"
+      >
+        <span>👥</span>
+        <span id="communityCountText" class="text-white">9</span>
+      </button>
+
+      <!-- Floating "+" and "-" zoom controls -->
+      <div class="absolute right-1 bottom-3 z-20 flex flex-col gap-2.5">
+        <button
+          id="zoomInBtn"
+          type="button"
+          aria-label="Yaqinlashtirish"
+          class="w-11 h-11 rounded-2xl bg-slate-900/80 hover:bg-slate-900 active:scale-95 border border-white/15 text-white font-black text-xl flex items-center justify-center shadow-xl transition"
+        >
+          +
+        </button>
+        <button
+          id="zoomOutBtn"
+          type="button"
+          aria-label="Uzoqlashtirish"
+          class="w-11 h-11 rounded-2xl bg-slate-900/80 hover:bg-slate-900 active:scale-95 border border-white/15 text-white font-black text-xl flex items-center justify-center shadow-xl transition"
+        >
+          −
+        </button>
+      </div>
+
+      <!-- Zoomable tree wrapper -->
+      <div id="treeZoomStage" class="tree-zoom-wrapper relative w-[320px] sm:w-[370px] h-[360px] sm:h-[405px] select-none">
+        <!-- Ground shadow -->
+        <div class="w-56 h-7 rounded-full bg-black/40 blur-md absolute bottom-3 left-1/2 -translate-x-1/2"></div>
+
+        <!-- Patterned planter pot -->
+        <svg
+          class="w-32 h-24 absolute bottom-4 left-1/2 -translate-x-1/2 z-10 drop-shadow-xl"
+          viewBox="0 0 140 100"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M22 14H118L104 88C103 93 99 96 94 96H46C41 96 37 93 36 88L22 14Z"
+            fill="#0F766E"
+            stroke="#FBBF24"
+            stroke-width="3"
+          />
+          <path d="M18 10H122V22H18V10Z" fill="#115E59" stroke="#FBBF24" stroke-width="2.5" />
+          <path
+            d="M32 42L46 54L60 42L74 54L88 42L108 54"
+            stroke="#EF4444"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M35 68L49 80L63 68L77 80L91 68L105 80"
+            stroke="#FACC15"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <!-- Layered silver-grey pine tree -->
+        <svg
+          class="w-full h-full absolute inset-0 z-[5] drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]"
+          viewBox="0 0 370 405"
+          fill="none"
+          aria-hidden="true"
+        >
+          <polygon points="185,175 46,305 185,288" fill="#CBD5E1" />
+          <polygon points="185,175 324,305 185,288" fill="#94A3B8" />
+
+          <polygon points="185,126 68,238 185,222" fill="#E2E8F0" />
+          <polygon points="185,126 302,238 185,222" fill="#A8B5C7" />
+
+          <polygon points="185,82 90,176 185,163" fill="#F1F5F9" />
+          <polygon points="185,82 280,176 185,163" fill="#B8C4D4" />
+
+          <polygon points="185,44 118,120 185,110" fill="#F8FAFC" />
+          <polygon points="185,44 252,120 185,110" fill="#CBD5E1" />
+
+          <circle cx="144" cy="146" r="3.5" fill="#FBBF24" />
+          <circle cx="226" cy="154" r="3.5" fill="#34D399" />
+          <circle cx="124" cy="212" r="4" fill="#F472B6" />
+          <circle cx="244" cy="220" r="4" fill="#60A5FA" />
+          <circle cx="106" cy="280" r="4.5" fill="#FDE047" />
+          <circle cx="264" cy="286" r="4.5" fill="#FB7185" />
+        </svg>
+
+        <!-- Golden top star -->
+        <button
+          id="topStarBtn"
+          type="button"
+          class="tree-top-star"
+          title="2027-yil yulduzi"
+        >
+          <svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 64 64" fill="none">
+            <path
+              d="M32 4L40.4 21.4L59.5 24.1L45.7 37.5L49 56.5L32 47.5L15 56.5L18.3 37.5L4.5 24.1L23.6 21.4L32 4Z"
+              fill="#FACC15"
+              stroke="#FEF08A"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <!-- Ornaments layer -->
+        <div id="ornamentsContainer" class="absolute inset-0 z-10"></div>
+
+        <!-- Clickable "x1" gift box popup -->
+        <button
+          id="giftBoxBtn"
+          type="button"
+          class="absolute bottom-5 right-6 sm:right-8 z-20 flex flex-col items-center focus:outline-none group"
+          title="Sovgʻa (x1)"
+        >
+          <svg class="w-12 h-12 sm:w-14 sm:h-14 drop-shadow-lg group-hover:scale-105 transition" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="24" width="44" height="34" rx="5" fill="#EF4444" stroke="#FCA5A5" stroke-width="2" />
+            <rect x="7" y="16" width="50" height="10" rx="4" fill="#F87171" stroke="#FECACA" stroke-width="1.5" />
+            <rect x="29" y="16" width="6" height="42" fill="#FACC15" />
+            <path
+              d="M32 16C26 9 17 9 17 14C17 17 25 16 32 16ZM32 16C38 9 47 9 47 14C47 17 39 16 32 16Z"
+              fill="#FDE047"
+            />
+            <text x="32" y="46" text-anchor="middle" fill="#FEF08A" font-size="11" font-weight="900">x1</text>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 15-Question Quiz, Score out of 15 & Full "Javoblar tahlili" Card -->
+    <section class="w-full rounded-3xl bg-[#f4efe1] text-slate-900 shadow-2xl border border-amber-200/80 p-4 sm:p-6 mt-1">
+      <div id="quizPanel">
+        <div class="text-center mb-4">
+          <div id="questionCounter" class="text-xs font-black tracking-wider text-amber-600 uppercase mb-1">
+            SAVOL 1 / 15
+          </div>
+          <h2 id="questionText" class="text-lg sm:text-xl font-black text-slate-900 leading-snug"></h2>
+          <p
+            id="dualSelectNotice"
+            class="hidden mt-2 text-xs font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-2xl px-3 py-1.5"
+          >
+            2 ta toʻgʻri javobni tanlang va «Javobni tasdiqlash» tugmasini bosing.
+          </p>
+        </div>
+
+        <div id="choicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+          <button
+            id="prevBtn"
+            type="button"
+            class="px-4 py-2 rounded-2xl bg-slate-200 hover:bg-slate-300 disabled:opacity-40 disabled:pointer-events-none text-slate-800 text-xs font-extrabold transition"
+          >
+            ← Oldingi
+          </button>
+
+          <button
+            id="confirmDualBtn"
+            type="button"
+            class="hidden px-4 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-xs font-extrabold shadow transition ml-auto"
+          >
+            Javobni tasdiqlash ✓
+          </button>
+        </div>
+      </div>
+
+      <!-- Completion panel: score out of 15 and full "Javoblar tahlili" -->
+      <div id="summaryPanel" class="hidden">
+        <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 mb-4 shadow-lg">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">2027</span>
+              <h3 id="summaryHeadline" class="text-lg sm:text-xl font-black mt-0.5"></h3>
+              <p id="summarySubtext" class="text-xs text-slate-300 mt-0.5"></p>
+            </div>
+            <div class="px-3.5 py-2 rounded-2xl bg-white/10 text-center shrink-0">
+              <div id="finalScoreText" class="text-xl sm:text-2xl font-black text-amber-300">0 / 15</div>
+              <div class="text-[10px] text-sky-200 font-semibold">ball</div>
+            </div>
+          </div>
+
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <button
+              id="retryQuizBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition"
+            >
+              🔄 Qayta ishlash
+            </button>
+            <button
+              id="openWishesFromSummaryBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold transition"
+            >
+              💬 Tilaklar va Reyting
+            </button>
+            <button
+              id="openLetterBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold transition"
+            >
+              1-yanvar 00:00 maktubi 💌
+            </button>
+            <button
+              id="decorateOwnTreeBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-extrabold transition"
+            >
+              Endi sen: archangni bezash 🎄
+            </button>
+          </div>
+        </div>
+
+        <h4 class="text-sm sm:text-base font-black text-slate-900 mb-2.5">
+          Javoblar tahlili
+        </h4>
+        <div id="breakdownList" class="space-y-2.5 max-h-[440px] overflow-y-auto pr-1 thin-scroll"></div>
+      </div>
+
+      <!-- 15-segment progress bar at the bottom -->
+      <div class="mt-5 pt-3 border-t border-amber-200/80">
+        <div id="progressBar15" class="grid gap-1 sm:gap-1.5" style="grid-template-columns: repeat(15, minmax(0, 1fr));"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Initial "Ism kiritish" welcome modal -->
+  <div id="welcomeModal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dialog-card w-full max-w-sm rounded-3xl bg-[#f4efe1] text-slate-900 p-5 shadow-2xl border border-amber-200">
+      <div class="rounded-2xl bg-amber-100/85 border border-amber-200 px-3.5 py-2.5 mb-3">
+        <p class="text-xs font-bold text-slate-800 leading-relaxed">
+          «Aslbekning archasi... 🎄 2027» — 2027-yilgi bayramona archa, 15 ta savoldan iborat viktorina, doʻstlar reytingi, tilaklar va archa bezash.
+        </p>
+      </div>
+
+      <h2 class="text-lg font-black text-slate-900 mb-1">Ism kiritish</h2>
+      <p class="text-xs text-slate-600 leading-relaxed mb-3.5">
+        Ismingizni kiriting va oʻyinchogʻingiz rangini tanlang.
+      </p>
+
+      <form id="welcomeForm" class="space-y-3.5">
+        <div>
+          <label for="welcomeNameInput" class="block text-xs font-extrabold text-slate-800 mb-1">
+            Ismingiz
+          </label>
+          <input
+            id="welcomeNameInput"
+            type="text"
+            maxlength="24"
+            placeholder="Ismingizni yozing..."
+            class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-300 focus:border-slate-900 focus:outline-none text-sm font-bold text-slate-900"
+          />
+          <p id="welcomeErrorMsg" class="hidden mt-1.5 text-xs font-bold text-rose-600">
+            Iltimos, ismingizni kiriting.
+          </p>
+        </div>
+
+        <div>
+          <span class="block text-xs font-extrabold text-slate-800 mb-1.5">
+            Oʻyinchoq rangi
+          </span>
+          <div id="welcomeSwatchRow" class="flex items-center gap-2"></div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition"
+        >
+          Davom etish 🎄
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ornament details/wish popup modal -->
+  <div id="ornamentDetailModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dialog-card w-full max-w-sm rounded-3xl bg-[#f4efe1] text-slate-900 p-5 shadow-2xl border border-amber-200">
+      <div class="flex items-center justify-between pb-2.5 border-b border-amber-200 mb-3">
+        <div class="flex items-center gap-2">
+          <span id="ornamentDetailBadge" class="w-4 h-4 rounded-full border border-slate-300 inline-block"></span>
+          <h3 id="ornamentDetailTitle" class="text-base font-black text-slate-900"></h3>
+        </div>
+        <button
+          id="closeOrnamentDetailBtn"
+          type="button"
+          class="w-8 h-8 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold flex items-center justify-center transition"
+        >
+          ✕
+        </button>
+      </div>
+      <p id="ornamentDetailScore" class="text-xs font-extrabold text-amber-700 mb-2"></p>
+      <p id="ornamentDetailWish" class="text-sm text-slate-700 leading-relaxed bg-white rounded-2xl p-3.5 border border-amber-200/70 mb-4"></p>
+      <button
+        id="okOrnamentDetailBtn"
+        type="button"
+        class="w-full py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold transition"
+      >
+        Yopish
+      </button>
+    </div>
+  </div>
+
+  <!-- "Tilaklar va Reyting" modal -->
+  <div id="communityModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="dialog-card w-full max-w-lg rounded-3xl bg-[#f4efe1] text-slate-900 p-4 sm:p-6 shadow-2xl border border-amber-200 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-amber-200">
+        <h3 class="text-base sm:text-lg font-black text-slate-900">Tilaklar va Reyting</h3>
+        <button
+          id="closeCommunityBtn"
+          type="button"
+          class="w-9 h-9 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold flex items-center justify-center transition"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 my-3">
+        <button
+          id="tabWishesBtn"
+          type="button"
+          class="py-2.5 px-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow transition"
+        >
+          💬 Tilaklar
+        </button>
+        <button
+          id="tabRatingBtn"
+          type="button"
+          class="py-2.5 px-3 rounded-2xl bg-white hover:bg-amber-100 text-slate-800 border border-amber-200 text-xs sm:text-sm font-extrabold transition"
+        >
+          🏆 Reyting
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto pr-1 thin-scroll space-y-3">
+        <div id="wishesTabContent" class="space-y-3">
+          <form id="wishForm" class="p-3.5 rounded-2xl bg-white border border-amber-200 space-y-2.5 shadow-sm">
+            <div>
+              <label for="wishNameInput" class="block text-xs font-extrabold text-slate-800 mb-1">
+                ✍️ 2027-yil tilagingizni qoldiring — ismingizni va fikringizni yozing:
+              </label>
+              <input
+                id="wishNameInput"
+                type="text"
+                maxlength="24"
+                placeholder="Ismingizni yozing..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-amber-50/70 border border-slate-200 focus:border-emerald-600 focus:outline-none text-sm font-bold text-slate-900"
+              />
+            </div>
+
+            <div>
+              <label for="wishMessageInput" class="block text-xs font-extrabold text-slate-800 mb-1">
+                Tilak yoki fikringiz
+              </label>
+              <textarea
+                id="wishMessageInput"
+                rows="2"
+                maxlength="240"
+                placeholder="Samimiy tilak yoki fikringizni yozing..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-amber-50/70 border border-slate-200 focus:border-emerald-600 focus:outline-none text-sm text-slate-900 resize-none"
+              ></textarea>
+            </div>
+
+            <p id="wishFormError" class="hidden text-xs font-bold text-rose-600">
+              Iltimos, ismingiz va tilagingizni kiriting.
+            </p>
+
+            <button
+              type="submit"
+              class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow transition"
+            >
+              🎄 Tilakni qoʻshish
+            </button>
+          </form>
+
+          <div id="wishesFeed" class="space-y-2.5"></div>
+        </div>
+
+        <div id="ratingTabContent" class="hidden space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Year 2027 letter modal ("1-yanvar 00:00 da (Toshkent vaqti)") ending strictly with "💕" -->
+  <div id="letterModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dialog-card w-full max-w-lg rounded-3xl bg-[#f4efe1] text-slate-900 p-5 sm:p-6 shadow-2xl border border-rose-200 max-h-[88vh] overflow-y-auto thin-scroll">
+      <div class="flex items-center justify-between pb-3 border-b border-rose-200 mb-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600">
+            1-yanvar 00:00 da (Toshkent vaqti)
+          </span>
+          <h3 class="text-lg sm:text-xl font-black text-slate-900">Yangi yil 2027 maktubi 💌</h3>
+        </div>
+        <button
+          id="closeLetterBtn"
+          type="button"
+          class="w-9 h-9 rounded-2xl bg-white hover:bg-rose-100 border border-rose-200 text-slate-800 font-bold flex items-center justify-center transition"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed bg-white/90 rounded-2xl p-4 sm:p-5 border border-rose-100">
+        <p class="font-bold text-slate-900">Assalomu alaykum!</p>
+        <p>
+          Yangi 2027-yil muborak boʻlsin! Kirib kelayotgan yilda sizga mustahkam sogʻliq, oila tinchligi va baxt, shuningdek, barcha ezgu niyatlaringiz roʻyobga chiqishini chin dildan tilayman.
+        </p>
+        <p>
+          Har bir kuningiz tinch muhitda, yaqinlar davrasida va ortiqcha shoshilishlarsiz, quvonchli va unutilmas lahzalarga boy oʻtsin. 2027-yil sizga omad, fayz va baraka olib kelsin.
+        </p>
+        <div class="pt-2 text-right font-black text-rose-600">
+          💕
+        </div>
+      </div>
+
+      <div class="mt-4 flex justify-end">
+        <button
+          id="doneLetterBtn"
+          type="button"
+          class="px-5 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold transition"
+        >
+          Yopish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- "Endi sen: archangni bezash 🎄" interactive tree ornament decorator modal -->
+  <div id="decorateModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dialog-card w-full max-w-md rounded-3xl bg-[#f4efe1] text-slate-900 p-5 shadow-2xl border border-amber-200 max-h-[90vh] overflow-y-auto thin-scroll">
+      <div class="flex items-center justify-between pb-3 border-b border-amber-200 mb-3.5">
+        <h3 class="text-base sm:text-lg font-black text-slate-900">Endi sen: archangni bezash 🎄</h3>
+        <button
+          id="closeDecorateBtn"
+          type="button"
+          class="w-8 h-8 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold flex items-center justify-center transition"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label for="decorateNameInput" class="block text-xs font-extrabold text-slate-800 mb-1">
+            Oʻyinchoq nomi:
+          </label>
+          <input
+            id="decorateNameInput"
+            type="text"
+            maxlength="24"
+            class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-300 focus:border-slate-900 focus:outline-none text-sm font-bold text-slate-900"
+          />
+        </div>
+
+        <div>
+          <span class="block text-xs font-extrabold text-slate-800 mb-1.5">Oʻyinchoq rangi:</span>
+          <div id="decorateSwatchRow" class="flex items-center gap-2"></div>
+        </div>
+
+        <div>
+          <span class="block text-xs font-extrabold text-slate-800 mb-1.5">Archaga qoʻshimcha bezak tanlang:</span>
+          <div id="extraDecorPicker" class="grid grid-cols-4 gap-2"></div>
+        </div>
+
+        <div>
+          <label for="decorateWishInput" class="block text-xs font-extrabold text-slate-800 mb-1">
+            Oʻz tilagingiz:
+          </label>
+          <textarea
+            id="decorateWishInput"
+            rows="2"
+            maxlength="180"
+            class="w-full px-3.5 py-2 rounded-2xl bg-white border border-slate-300 focus:border-slate-900 focus:outline-none text-xs sm:text-sm text-slate-900 resize-none"
+          ></textarea>
+        </div>
+
+        <button
+          id="saveDecorateBtn"
+          type="button"
+          class="w-full py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition"
+        >
+          Bezab saqlash 🎄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gift box ("x1") popup modal -->
+  <div id="giftPopupModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dialog-card w-full max-w-sm rounded-3xl bg-[#f4efe1] text-slate-900 p-5 shadow-2xl border border-amber-200 text-center">
+      <div class="text-4xl mb-2">🎁</div>
+      <h3 class="text-lg font-black text-slate-900 mb-1">2027 Sovgʻasi (x1)</h3>
+      <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+        Yangi 2027-yil sovgʻasi ochildi! Barcha ezgu niyatlaringiz amalga oshsin, doimo sogʻ-salomat va baxtli boʻling!
+      </p>
+      <button
+        id="closeGiftPopupBtn"
+        type="button"
+        class="w-full py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition shadow"
+      >
+        Rahmat! ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div
+    id="toastMessage"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs sm:text-sm font-bold border border-white/20 shadow-2xl"
+  ></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const WISHES_STORAGE_KEY = 'aslbek_2027_user_wishes_v10';
+      const PROFILE_STORAGE_KEY = 'aslbek_2027_user_profile_v10';
+      const SWATCH_COLORS = ['#10B981', '#F43F5E', '#F59E0B', '#0EA5E9', '#8B5CF6', '#F97316'];
+      const EXTRA_DECORS = ['⭐', '❄️', '🔔', '🎀'];
+
+      // Strictly the 8 friends with requested sticker badges:
+      // E'zoza: 🎀, Muhlisa: ☺️, Umid: ✊, Madina: 🥰, others clean without extra stickers.
+      // Scores: E'zoza = 14, Muhlisa = 13, Umid = 13, ranks 4-8 distinct varied scores (12, 11, 9, 8, 7).
+      const FRIENDS = [
+        {
+          name: 'Eʼzoza',
+          sticker: '🎀',
+          score: 14,
+          x: 50,
+          y: 31,
+          color: '#D97706',
+          swayDur: '4.1s',
+          swayDelay: '0.1s',
+          wish: 'Yangi yilingiz muborak boʻlsin! Barcha ezgu niyatlaringiz amalga oshsin, doimo sogʻ-salomat, quvonchli va baxtli boʻling! 💕'
+        },
+        {
+          name: 'Muhlisa',
+          sticker: '☺️',
+          score: 13,
+          x: 37,
+          y: 42,
+          color: '#0D9488',
+          swayDur: '4.5s',
+          swayDelay: '0.4s',
+          wish: '2027-yil quvonchli kunlar, fayzli safarlar va samimiy uchrashuvlar yili boʻlsin!'
+        },
+        {
+          name: 'Umid',
+          sticker: '✊',
+          score: 13,
+          x: 63,
+          y: 42,
+          color: '#2563EB',
+          swayDur: '3.9s',
+          swayDelay: '0.7s',
+          wish: 'Yangi yilda barcha rejalaringiz oson va barakali amalga oshishini tilayman!'
+        },
+        {
+          name: 'Aziz',
+          sticker: '',
+          score: 12,
+          x: 31,
+          y: 55,
+          color: '#059669',
+          swayDur: '4.3s',
+          swayDelay: '0.2s',
+          wish: 'Oila tinchligi, sogʻlik va yangi zafarlar 2027-yilda doimo hamroh boʻlsin!'
+        },
+        {
+          name: 'Madina',
+          sticker: '🥰',
+          score: 11,
+          x: 69,
+          y: 55,
+          color: '#DB2777',
+          swayDur: '4.6s',
+          swayDelay: '0.5s',
+          wish: 'Har bir kuningiz iliq tabassum va yorqin lahzalarga toʻla boʻlsin!'
+        },
+        {
+          name: 'Behruz',
+          sticker: '',
+          score: 9,
+          x: 26,
+          y: 68,
+          color: '#EA580C',
+          swayDur: '4.0s',
+          swayDelay: '0.8s',
+          wish: '2027-yilda eng yaxshi maqsadlaringizga erishishingizni tilayman!'
+        },
+        {
+          name: 'Mohina',
+          sticker: '',
+          score: 8,
+          x: 74,
+          y: 68,
+          color: '#7C3AED',
+          swayDur: '4.4s',
+          swayDelay: '0.3s',
+          wish: 'Yangi yil qalbingizga xotirjamlik, baxt va ulkan ilhom bagʻishlasin!'
+        },
+        {
+          name: 'Laziz',
+          sticker: '',
+          score: 7,
+          x: 38,
+          y: 78,
+          color: '#DC2626',
+          swayDur: '4.2s',
+          swayDelay: '0.6s',
+          wish: 'Doʻstlik, omad va quvonchli lahzalar 2027-yilda ham davom etsin!'
+        }
+      ];
+
+      // 15 Uzbek quiz questions in exact order with varied answer slots,
+      // favorite food "Atala, kavob, shashlik" at Q3, "14.07.2007" birthday date,
+      // two-answer confirmation at Q5, and no standalone "Sevimli" question.
+      const QUESTIONS = [
+        {
+          question: 'Aslbekning orzusidagi mukammal dam olish kuni qanday oʻtadi?',
+          options: [
+            { text: 'Tinimsiz yigʻilish va reja tuzish bilan', emoji: '📋' },
+            { text: 'Shovqinli navbatlarda kutish bilan', emoji: '⏳' },
+            { text: 'Tinch muhitda, yaqinlar davrasida va ortiqcha shoshilishlarsiz', emoji: '🌿' },
+            { text: 'Ortiqcha shoshilish va rejasiz yugurish bilan', emoji: '🏃' }
+          ],
+          correct: [2],
+          note: 'Mukammal dam olish kuni tinch muhitda, yaqinlar davrasida va ortiqcha shoshilishlarsiz oʻtadi.'
+        },
+        {
+          question: 'Yangi yil bayramida Aslbek nimani tilaydi?',
+          options: [
+            { text: 'Faqat ortiqcha vazifa va charchoq', emoji: '💼' },
+            { text: 'Barcha ezgu niyatlar amalga oshishi va oila tinchligi/baxti', emoji: '✨' },
+            { text: 'Doimiy sovuq va shamol', emoji: '🌬️' },
+            { text: 'Bayramsiz oddiy kun', emoji: '📅' }
+          ],
+          correct: [1],
+          note: 'Barcha ezgu niyatlar amalga oshishi va oila tinchligi/baxti.'
+        },
+        {
+          question: 'Aslbekning eng sevimli taomi qaysi?',
+          options: [
+            { text: 'Lagʻmon', emoji: '🍜' },
+            { text: 'Osh (palov)', emoji: '🍚' },
+            { text: 'Manti va xonim', emoji: '🥟' },
+            { text: 'Atala, kavob, shashlik', emoji: '🍢' }
+          ],
+          correct: [3],
+          note: 'Sevimli taom — Atala, kavob, shashlik.'
+        },
+        {
+          question: 'Aslbekning tugʻilgan sanasi qachon?',
+          options: [
+            { text: '14.07.2006', emoji: '📅' },
+            { text: '14.07.2008', emoji: '🗓️' },
+            { text: '14.07.2007', emoji: '🎂' },
+            { text: '14.07.2005', emoji: '🎈' }
+          ],
+          correct: [2],
+          note: 'Tugʻilgan sana — 14.07.2007.'
+        },
+        {
+          question: 'Aslbek qanday qoʻshiqlarni koʻproq yaxshi koʻradi?',
+          dual: true,
+          options: [
+            { text: 'Aka va ota-ona/oila haqidagi qoʻshiqlar', emoji: '👨‍👩‍👦' },
+            { text: 'Faqat gʻamgin lirik qoʻshiqlar', emoji: '🌧️' },
+            { text: 'Faqat reklama musiqalari', emoji: '📢' },
+            { text: 'Kayfiyatni koʻtaradigan qoʻshiqlar', emoji: '🎶' }
+          ],
+          correct: [0, 3],
+          note: 'Ikkita toʻgʻri javob: Aka va ota-ona/oila haqidagi qoʻshiqlar hamda Kayfiyatni koʻtaradigan qoʻshiqlar.'
+        },
+        {
+          question: 'Aslbekning telefonida qaysi narsa koʻproq uchraydi?',
+          options: [
+            { text: 'Faqat boʻsh skrinshotlar', emoji: '🖼️' },
+            { text: 'Oilasi va yaqin insonlari bilan qiziqarli lahzalar', emoji: '📸' },
+            { text: 'Faqat buxgalteriya jadvali', emoji: '📊' },
+            { text: 'Faqat oʻchirilgan ilovalar', emoji: '🗑️' }
+          ],
+          correct: [1],
+          note: 'Oilasi va yaqin insonlari bilan qiziqarli lahzalar.'
+        },
+        {
+          question: 'Agar kino qahramoni boʻlsa, Aslbek kim boʻlardi?',
+          options: [
+            { text: 'Bosh qahramon', emoji: '🎬' },
+            { text: 'Kadr ortidagi chiroqchi', emoji: '💡' },
+            { text: 'Titrdagi birinchi ism', emoji: '📜' },
+            { text: 'Tomoshabin kursisidagi mehmon', emoji: '🎟️' }
+          ],
+          correct: [0],
+          note: 'Bosh qahramon.'
+        },
+        {
+          question: 'Aslbekning sevimli ichimligi qaysi?',
+          options: [
+            { text: 'Achchiq dorivor qaynatma', emoji: '🍵' },
+            { text: 'Tuzli mineral eritma', emoji: '🧂' },
+            { text: 'Kola yoki gazli suv', emoji: '🥤' },
+            { text: 'Sovuq qatiq zardobi', emoji: '🥛' }
+          ],
+          correct: [2],
+          note: 'Kola yoki gazli suv.'
+        },
+        {
+          question: 'Aslbek birinchi qaysi davlatga borardi?',
+          options: [
+            { text: 'Antarktida ilmiy bazasi', emoji: '🐧' },
+            { text: 'Amerika', emoji: '🇺🇸' },
+            { text: 'Sahroi Kabir markazi', emoji: '🏜️' },
+            { text: 'Oy orbitasi', emoji: '🌕' }
+          ],
+          correct: [1],
+          note: 'Amerika.'
+        },
+        {
+          question: 'Sport bilan Aslbek...',
+          options: [
+            { text: 'Faqat qishki uyqudan keyin boshlaydi', emoji: '🐻' },
+            { text: 'Sport zalini faqat rasmdan koʻradi', emoji: '🖼️' },
+            { text: 'Yiliga bir marta eslaydi', emoji: '📆' },
+            { text: 'Har dushanba yangidan boshlaydi', emoji: '🏋️' }
+          ],
+          correct: [3],
+          note: 'Har dushanba yangidan boshlaydi.'
+        },
+        {
+          question: 'Aslbek rasmga tushganda...',
+          options: [
+            { text: 'Birinchi kadrdayoq koʻzini yumadi', emoji: '😌' },
+            { text: '50 ta kadrdan bittasini tanlaydi', emoji: '📷' },
+            { text: 'Kamerani koʻrganda qochadi', emoji: '🏃' },
+            { text: 'Rasmni hech qachon koʻrmaydi', emoji: '🙈' }
+          ],
+          correct: [1],
+          note: '50 ta kadrdan bittasini tanlaydi.'
+        },
+        {
+          question: 'Navbatda turganda Aslbek oʻzini qanday tutadi?',
+          options: [
+            { text: 'Darhol norozilik bildiradi', emoji: '😤' },
+            { text: 'Navbatni tashlab ketadi', emoji: '🚪' },
+            { text: 'Sabr bilan kutadi', emoji: '🕰️' },
+            { text: 'Uxlab qoladi', emoji: '💤' }
+          ],
+          correct: [2],
+          note: 'Sabr bilan kutadi.'
+        },
+        {
+          question: 'Salyut boshlansa, Aslbek nima qiladi?',
+          options: [
+            { text: 'Videoga oladi', emoji: '🎆' },
+            { text: 'Quloqlarini berkitib yerga yotadi', emoji: '🙉' },
+            { text: 'Xonaga kirib eshikni yopadi', emoji: '🚪' },
+            { text: 'Soatga qarab vaqt hisoblaydi', emoji: '⏱️' }
+          ],
+          correct: [0],
+          note: 'Videoga oladi.'
+        },
+        {
+          question: 'Aslbek uchun eng yaxshi sovgʻa nima?',
+          options: [
+            { text: 'Qimmatbaho soat', emoji: '⌚' },
+            { text: 'Oddiy shokolad qutisi', emoji: '🍫' },
+            { text: 'Rasmiy tabriknoma', emoji: '✉️' },
+            { text: 'Eʼtibor va samimiy tilaklar', emoji: '🎁' }
+          ],
+          correct: [3],
+          note: 'Eʼtibor va samimiy tilaklar.'
+        },
+        {
+          question: 'Aslbek nima qilishni yaxshi koʻradi?',
+          options: [
+            { text: 'Qorongʻi xonada yolgʻiz oʻtirish', emoji: '🌑' },
+            { text: 'Navbatda soatlab kutish', emoji: '⌛' },
+            { text: 'Oilasi bilan sayohat qilish', emoji: '🧳' },
+            { text: 'Yangi yilni nishonlamaslik', emoji: '🚫' }
+          ],
+          correct: [2],
+          note: 'Oilasi bilan sayohat qilish.'
+        }
+      ];
+
+      // ONLY E'zoza's pre-loaded wish: polite "sizlab", unquoted, without "Aslbek" inside text,
+      // displaying "14/15 toʻgʻri", ending with "💕"
+      const EZOZA_WISH = {
+        id: 'ezoza-wish',
+        author: 'Eʼzoza',
+        tag: '14/15 toʻgʻri',
+        text: 'Yangi yilingiz muborak boʻlsin! Barcha ezgu niyatlaringiz amalga oshsin, doimo sogʻ-salomat, quvonchli va baxtli boʻling! 💕'
+      };
+
+      const state = {
+        playerName: '',
+        playerColor: '#10B981',
+        playerDecor: '⭐',
+        playerWish: '',
+        currentQuestion: 0,
+        answers: {},
+        dualDraft: [],
+        zoomScale: 1,
+        audioOn: false,
+        activeTab: 'wishes'
+      };
+
+      let audioCtx = null;
+      let melodyTimer = null;
+      let noteIndex = 0;
+      let autoAdvanceTimer = null;
+
+      // Cheerful festive New Year melody (Web Audio API, zero external URLs)
+      const HOLIDAY_MELODY = [
+        659.25, 659.25, 659.25, 0,
+        659.25, 659.25, 659.25, 0,
+        659.25, 783.99, 523.25, 587.33,
+        659.25, 0, 0, 0,
+        698.46, 698.46, 698.46, 698.46,
+        698.46, 659.25, 659.25, 659.25,
+        659.25, 587.33, 587.33, 659.25,
+        587.33, 0, 783.99, 0
+      ];
+
+      function playTone(freq, duration = 0.3, type = 'triangle', gainPeak = 0.06) {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.03);
+        } catch (_err) {
+          // Safe fallback if Web Audio is blocked
+        }
+      }
+
+      function playBellChime() {
+        if (!state.audioOn) return;
+        playTone(1046.5, 0.2, 'sine', 0.04);
+        setTimeout(() => playTone(1318.5, 0.24, 'sine', 0.03), 75);
+      }
+
+      function startAudio() {
+        stopAudio();
+        state.audioOn = true;
+        document.getElementById('soundIcon').textContent = '🔊';
+        playTone(523.25, 0.2, 'sine', 0.055);
+        setTimeout(() => playTone(659.25, 0.22, 'sine', 0.055), 110);
+        setTimeout(() => playTone(783.99, 0.28, 'triangle', 0.065), 220);
+
+        melodyTimer = setInterval(() => {
+          if (!state.audioOn) return;
+          const freq = HOLIDAY_MELODY[noteIndex % HOLIDAY_MELODY.length];
+          if (freq > 0) {
+            playTone(freq, 0.3, 'triangle', 0.05);
+            if (noteIndex % 4 === 0) {
+              playTone(freq * 2, 0.18, 'sine', 0.022);
+            }
+          }
+          noteIndex++;
+        }, 370);
+      }
+
+      function stopAudio() {
+        state.audioOn = false;
+        document.getElementById('soundIcon').textContent = '🔇';
+        if (melodyTimer) {
+          clearInterval(melodyTimer);
+          melodyTimer = null;
+        }
+      }
+
+      function showToast(message) {
+        const el = document.getElementById('toastMessage');
+        el.textContent = message;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function buildStars() {
+        const sky = document.getElementById('skyStars');
+        for (let i = 0; i < 44; i++) {
+          const star = document.createElement('div');
+          star.className = 'night-star';
+          const size = (Math.random() * 2.4 + 1.2).toFixed(1);
+          star.style.width = `${size}px`;
+          star.style.height = `${size}px`;
+          star.style.top = `${(Math.random() * 70).toFixed(1)}%`;
+          star.style.left = `${(Math.random() * 98).toFixed(1)}%`;
+          star.style.setProperty('--twinkleDur', `${(Math.random() * 3 + 2.2).toFixed(1)}s`);
+          star.style.setProperty('--twinkleDelay', `${(Math.random() * 3).toFixed(1)}s`);
+          sky.appendChild(star);
+        }
+      }
+
+      function initSnow() {
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let flakes = [];
+
+        function resize() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+          const count = Math.min(85, Math.max(38, Math.floor(width / 18)));
+          flakes = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.4 + 1,
+            vy: Math.random() * 0.95 + 0.45,
+            vx: (Math.random() - 0.5) * 0.42,
+            alpha: Math.random() * 0.55 + 0.3
+          }));
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+          for (const f of flakes) {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+            ctx.fill();
+
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(f.y * 0.015) * 0.22;
+
+            if (f.y > height + 8) {
+              f.y = -8;
+              f.x = Math.random() * width;
+            }
+            if (f.x > width + 8) f.x = -8;
+            if (f.x < -8) f.x = width + 8;
+          }
+          requestAnimationFrame(draw);
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+        requestAnimationFrame(draw);
+      }
+
+      function loadProfile() {
+        try {
+          const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p.name === 'string' && p.name.trim()) state.playerName = p.name.trim();
+            if (p && typeof p.color === 'string') state.playerColor = p.color;
+            if (p && typeof p.decor === 'string') state.playerDecor = p.decor;
+            if (p && typeof p.wish === 'string' && p.wish.trim()) state.playerWish = p.wish.trim();
+          }
+        } catch (_err) {
+          // Ignore storage access errors
+        }
+      }
+
+      function saveProfile() {
+        try {
+          localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
+            name: state.playerName,
+            color: state.playerColor,
+            decor: state.playerDecor,
+            wish: state.playerWish
+          }));
+        } catch (_err) {
+          // Ignore storage access errors
+        }
+      }
+
+      function isQuestionCorrect(question, chosen) {
+        if (!Array.isArray(chosen) || chosen.length === 0) return false;
+        if (question.dual) {
+          const a = [...chosen].sort((x, y) => x - y);
+          const b = [...question.correct].sort((x, y) => x - y);
+          return a.length === b.length && a.every((val, i) => val === b[i]);
+        }
+        return chosen.length === 1 && question.correct.includes(chosen[0]);
+      }
+
+      function computeScore() {
+        let score = 0;
+        QUESTIONS.forEach((q, idx) => {
+          if (isQuestionCorrect(q, state.answers[idx])) score++;
+        });
+        return score;
+      }
+
+      function openOrnamentModal(orn) {
+        playBellChime();
+        // E'zoza shown as "Eʼzoza 🎀"; user's name shown without any sticker
+        const titleText = orn.isPlayer
+          ? orn.name
+          : orn.sticker
+            ? `${orn.name} ${orn.sticker}`
+            : orn.name;
+
+        document.getElementById('ornamentDetailBadge').style.background = orn.color;
+        document.getElementById('ornamentDetailTitle').textContent = titleText;
+        document.getElementById('ornamentDetailScore').textContent = `Natija: ${orn.score} / 15 ball`;
+        document.getElementById('ornamentDetailWish').textContent = orn.wish || '2027-yil barcha ezgu niyatlar amalga oshsin!';
+        document.getElementById('ornamentDetailModal').classList.remove('hidden');
+      }
+
+      function renderOrnaments() {
+        const container = document.getElementById('ornamentsContainer');
+        container.innerHTML = '';
+        const playerScore = computeScore();
+
+        // Strictly the 8 friends plus the user's ornament when name is entered
+        const ornaments = FRIENDS.map((f) => ({ ...f, isPlayer: false }));
+
+        if (state.playerName && state.playerName.trim()) {
+          ornaments.push({
+            name: state.playerName.trim(),
+            sticker: '', // NO sticker badge on user's ornament
+            score: playerScore,
+            x: 62,
+            y: 78,
+            color: state.playerColor,
+            swayDur: '3.7s',
+            swayDelay: '0s',
+            wish: state.playerWish || '2027-yil barcha ezgu niyatlar amalga oshsin!',
+            isPlayer: true
+          });
+        }
+
+        document.getElementById('communityCountText').textContent = String(ornaments.length);
+
+        ornaments.forEach((orn) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tree-ornament flex flex-col items-center focus:outline-none';
+          btn.style.left = `${orn.x}%`;
+          btn.style.top = `${orn.y}%`;
+          btn.style.setProperty('--swayDur', orn.swayDur);
+          btn.style.setProperty('--swayDelay', orn.swayDelay);
+
+          const ring = orn.isPlayer
+            ? 'ring-2 ring-amber-300 shadow-[0_0_16px_rgba(250,204,21,0.85)]'
+            : 'shadow-md';
+
+          const stickerHtml = !orn.isPlayer && orn.sticker
+            ? `<span class="text-xs leading-none -mb-0.5">${orn.sticker}</span>`
+            : '';
+
+          btn.innerHTML = `
+            ${stickerHtml}
+            <span
+              class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-extrabold text-white whitespace-nowrap border border-white/40 ${ring}"
+              style="background: ${orn.color};"
+            >
+              ${escapeHtml(orn.name)}
+            </span>
+          `;
+
+          btn.addEventListener('click', () => openOrnamentModal(orn));
+          container.appendChild(btn);
+        });
+      }
+
+      function renderProgress() {
+        const bar = document.getElementById('progressBar15');
+        bar.innerHTML = '';
+        const inSummary = !document.getElementById('summaryPanel').classList.contains('hidden');
+
+        QUESTIONS.forEach((q, idx) => {
+          const seg = document.createElement('button');
+          seg.type = 'button';
+          seg.title = `Savol ${idx + 1}`;
+          let colorClass = 'bg-slate-300/80';
+
+          const ans = state.answers[idx];
+          if (Array.isArray(ans) && ans.length > 0) {
+            colorClass = isQuestionCorrect(q, ans) ? 'bg-emerald-500' : 'bg-rose-500';
+          } else if (idx === state.currentQuestion && !inSummary) {
+            colorClass = 'bg-amber-400';
+          }
+
+          seg.className = `h-2 rounded-full transition-all ${colorClass}`;
+          seg.addEventListener('click', () => {
+            clearTimeout(autoAdvanceTimer);
+            playBellChime();
+            document.getElementById('summaryPanel').classList.add('hidden');
+            document.getElementById('quizPanel').classList.remove('hidden');
+            state.currentQuestion = idx;
+            const prev = state.answers[idx];
+            state.dualDraft = Array.isArray(prev) ? [...prev] : [];
+            renderQuestion();
+          });
+          bar.appendChild(seg);
+        });
+      }
+
+      function scheduleSmoothProgression(questionIdx) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = setTimeout(() => {
+          if (state.currentQuestion !== questionIdx) return;
+          if (questionIdx < QUESTIONS.length - 1) {
+            state.currentQuestion = questionIdx + 1;
+            const prev = state.answers[state.currentQuestion];
+            state.dualDraft = Array.isArray(prev) ? [...prev] : [];
+            renderQuestion();
+          } else {
+            renderSummary();
+          }
+        }, 420);
+      }
+
+      function renderQuestion() {
+        const idx = state.currentQuestion;
+        const q = QUESTIONS[idx];
+
+        document.getElementById('questionCounter').textContent = `SAVOL ${idx + 1} / ${QUESTIONS.length}`;
+        document.getElementById('questionText').textContent = q.question;
+        document.getElementById('prevBtn').disabled = idx === 0;
+
+        const saved = state.answers[idx];
+        const answered = Array.isArray(saved) && saved.length > 0;
+
+        const dualNotice = document.getElementById('dualSelectNotice');
+        const confirmDualBtn = document.getElementById('confirmDualBtn');
+
+        if (q.dual) {
+          dualNotice.classList.remove('hidden');
+          confirmDualBtn.classList.toggle('hidden', answered);
+          confirmDualBtn.disabled = state.dualDraft.length !== 2;
+        } else {
+          dualNotice.classList.add('hidden');
+          confirmDualBtn.classList.add('hidden');
+        }
+
+        const grid = document.getElementById('choicesGrid');
+        grid.innerHTML = '';
+
+        q.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let style = 'bg-white hover:bg-amber-100/70 border-slate-200/90 text-slate-900';
+
+          if (q.dual && !answered) {
+            if (state.dualDraft.includes(optIdx)) {
+              style = 'bg-indigo-50 border-indigo-600 ring-2 ring-indigo-500/30 text-indigo-950';
+            }
+          } else if (answered) {
+            const isCorrect = q.correct.includes(optIdx);
+            const isSelected = saved.includes(optIdx);
+            if (isCorrect) {
+              style = 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-400/40 text-emerald-950';
+            } else if (isSelected && !isCorrect) {
+              style = 'bg-rose-50 border-rose-500 ring-2 ring-rose-400/40 text-rose-950';
+            } else {
+              style = 'bg-white/70 border-slate-200 text-slate-500';
+            }
+          }
+
+          btn.className = `p-3.5 rounded-2xl border text-center transition flex flex-col items-center justify-center gap-2 shadow-sm ${style}`;
+          btn.innerHTML = `
+            <span class="text-2xl leading-none">${opt.emoji}</span>
+            <span class="font-extrabold text-xs sm:text-sm leading-snug">${escapeHtml(opt.text)}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            if (q.dual) {
+              if (Array.isArray(state.answers[idx]) && state.answers[idx].length > 0) return;
+              const existingIdx = state.dualDraft.indexOf(optIdx);
+              if (existingIdx >= 0) {
+                state.dualDraft.splice(existingIdx, 1);
+              } else {
+                if (state.dualDraft.length >= 2) {
+                  state.dualDraft.shift();
+                }
+                state.dualDraft.push(optIdx);
+              }
+              playBellChime();
+              renderQuestion();
+              return;
+            }
+
+            state.answers[idx] = [optIdx];
+            const ok = q.correct.includes(optIdx);
+            if (state.audioOn) {
+              playTone(ok ? 783.99 : 329.63, 0.24, 'triangle', 0.065);
+            }
+            renderQuestion();
+            scheduleSmoothProgression(idx);
+          });
+
+          grid.appendChild(btn);
+        });
+
+        renderProgress();
+        renderOrnaments();
+      }
+
+      function renderSummary() {
+        clearTimeout(autoAdvanceTimer);
+        const score = computeScore();
+        document.getElementById('quizPanel').classList.add('hidden');
+        document.getElementById('summaryPanel').classList.remove('hidden');
+
+        document.getElementById('finalScoreText').textContent = `${score} / ${QUESTIONS.length}`;
+        if (score >= 13) {
+          document.getElementById('summaryHeadline').textContent = 'Aʼlo natija! 2027-yil muborak!';
+          document.getElementById('summarySubtext').textContent = 'Quyida barcha 15 savol boʻyicha javoblar tahlili keltirilgan.';
+        } else if (score >= 8) {
+          document.getElementById('summaryHeadline').textContent = 'Yaxshi natija! 2027-yil omadli boʻlsin!';
+          document.getElementById('summarySubtext').textContent = 'Har bir savol boʻyicha javoblar tahlili bilan tanishing.';
+        } else {
+          document.getElementById('summaryHeadline').textContent = '2027-yil barcha ezgu niyatlarni roʻyobga chiqarsin!';
+          document.getElementById('summarySubtext').textContent = 'Javoblar tahlilini koʻring yoki testni qayta ishlang.';
+        }
+
+        const list = document.getElementById('breakdownList');
+        list.innerHTML = '';
+
+        QUESTIONS.forEach((q, idx) => {
+          const picked = state.answers[idx] || [];
+          const ok = isQuestionCorrect(q, picked);
+
+          const chosenText =
+            picked.length > 0
+              ? picked.map((i) => q.options[i]?.text).filter(Boolean).join(', ')
+              : 'Tanlanmagan';
+          const correctText = q.correct.map((i) => q.options[i]?.text).filter(Boolean).join(', ');
+
+          const card = document.createElement('div');
+          card.className = `p-3.5 rounded-2xl border ${
+            ok ? 'bg-emerald-50/90 border-emerald-200' : 'bg-rose-50/90 border-rose-200'
+          }`;
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <span class="text-xs sm:text-sm font-extrabold text-slate-900">
+                ${idx + 1}. ${escapeHtml(q.question)}
+              </span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold shrink-0 ${
+                ok ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+              }">
+                ${ok ? 'Toʻgʻri ✓' : 'Xato ✕'}
+              </span>
+            </div>
+            <p class="text-xs text-slate-700">
+              <span class="font-bold">Tanlangan javob:</span> ${escapeHtml(chosenText)}
+            </p>
+            <p class="text-xs text-emerald-900 mt-0.5">
+              <span class="font-bold">Toʻgʻri javob:</span> ${escapeHtml(correctText)}
+            </p>
+            <p class="text-[11px] text-slate-600 mt-1">${escapeHtml(q.note)}</p>
+          `;
+          list.appendChild(card);
+        });
+
+        renderProgress();
+        renderOrnaments();
+      }
+
+      function renderRating() {
+        const score = computeScore();
+        const rows = [...FRIENDS.map((f) => ({ name: f.name, score: f.score }))];
+        if (state.playerName && state.playerName.trim()) {
+          rows.push({ name: state.playerName.trim(), score });
+        }
+        rows.sort((a, b) => b.score - a.score);
+
+        const list = document.getElementById('ratingTabContent');
+        list.innerHTML = '';
+
+        rows.forEach((row, i) => {
+          const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}.`;
+          const item = document.createElement('div');
+          item.className = 'flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white border border-amber-200/80 text-slate-800';
+          item.innerHTML = `
+            <div class="flex items-center gap-2.5 text-sm font-bold">
+              <span class="w-6 text-center">${medal}</span>
+              <span>${escapeHtml(row.name)}</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-slate-900 text-amber-300 text-xs font-extrabold">
+              ${row.score} / 15
+            </span>
+          `;
+          list.appendChild(item);
+        });
+      }
+
+      function getSavedUserWishes() {
+        try {
+          const raw = localStorage.getItem(WISHES_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (_err) {
+          // Ignore storage errors
+        }
+        return [];
+      }
+
+      function addUserWish(author, text) {
+        const existing = getSavedUserWishes();
+        existing.unshift({
+          id: `wish-${Date.now()}`,
+          author,
+          tag: '2027',
+          text
+        });
+        try {
+          localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(existing));
+        } catch (_err) {
+          // Ignore storage errors
+        }
+      }
+
+      function renderWishes() {
+        // ONLY E'zoza's pre-loaded wish + visitor wishes saved in localStorage
+        const allWishes = [EZOZA_WISH, ...getSavedUserWishes()];
+        const feed = document.getElementById('wishesFeed');
+        feed.innerHTML = '';
+
+        allWishes.forEach((w) => {
+          const card = document.createElement('div');
+          card.className = 'p-3.5 rounded-2xl bg-white border border-amber-200 shadow-sm space-y-1.5';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold text-slate-900">🎄 ${escapeHtml(w.author)}</span>
+              <span class="text-[11px] font-bold text-slate-500">${escapeHtml(w.tag || '2027')}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              ${escapeHtml(w.text)}
+            </p>
+          `;
+          feed.appendChild(card);
+        });
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        const ratingMode = tab === 'rating';
+        document.getElementById('ratingTabContent').classList.toggle('hidden', !ratingMode);
+        document.getElementById('wishesTabContent').classList.toggle('hidden', ratingMode);
+
+        const ratingBtn = document.getElementById('tabRatingBtn');
+        const wishesBtn = document.getElementById('tabWishesBtn');
+
+        if (ratingMode) {
+          ratingBtn.className = 'py-2.5 px-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-extrabold shadow transition';
+          wishesBtn.className = 'py-2.5 px-3 rounded-2xl bg-white hover:bg-amber-100 text-slate-800 border border-amber-200 text-xs sm:text-sm font-extrabold transition';
+          renderRating();
+        } else {
+          wishesBtn.className = 'py-2.5 px-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow transition';
+          ratingBtn.className = 'py-2.5 px-3 rounded-2xl bg-white hover:bg-amber-100 text-slate-800 border border-amber-200 text-xs sm:text-sm font-extrabold transition';
+          renderWishes();
+        }
+      }
+
+      function renderSwatches(targetEl, activeColor, onSelect) {
+        targetEl.innerHTML = '';
+        SWATCH_COLORS.forEach((hex) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const selected = hex.toLowerCase() === activeColor.toLowerCase();
+          btn.className = `w-8 h-8 rounded-full border-2 transition ${
+            selected ? 'border-slate-950 ring-2 ring-slate-900/30 scale-110' : 'border-white shadow opacity-85 hover:opacity-100'
+          }`;
+          btn.style.background = hex;
+          btn.addEventListener('click', () => {
+            playBellChime();
+            onSelect(hex);
+            renderSwatches(targetEl, hex, onSelect);
+          });
+          targetEl.appendChild(btn);
+        });
+      }
+
+      function renderExtraDecorPicker(selectedDecor, onSelect) {
+        const picker = document.getElementById('extraDecorPicker');
+        picker.innerHTML = '';
+        EXTRA_DECORS.forEach((symbol) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = symbol === selectedDecor;
+          btn.className = `py-2 rounded-xl border text-lg transition ${
+            active
+              ? 'bg-amber-100 border-amber-500 ring-2 ring-amber-400/40'
+              : 'bg-white border-slate-200 hover:bg-amber-50'
+          }`;
+          btn.textContent = symbol;
+          btn.addEventListener('click', () => {
+            playBellChime();
+            onSelect(symbol);
+            renderExtraDecorPicker(symbol, onSelect);
+          });
+          picker.appendChild(btn);
+        });
+      }
+
+      function bindEvents() {
+        document.getElementById('langBadgeBtn').addEventListener('click', () => {
+          playBellChime();
+          showToast('UZ • Aslbekning archasi... 🎄 2027');
+        });
+
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+          if (state.audioOn) {
+            stopAudio();
+            showToast('Musiqa oʻchirildi');
+          } else {
+            startAudio();
+            showToast('Yangi yil ohangi yangramoqda 🎶');
+          }
+        });
+
+        const zoomStage = document.getElementById('treeZoomStage');
+        document.getElementById('zoomInBtn').addEventListener('click', () => {
+          playBellChime();
+          state.zoomScale = Math.min(1.28, Number((state.zoomScale + 0.1).toFixed(2)));
+          zoomStage.style.transform = `scale(${state.zoomScale})`;
+        });
+        document.getElementById('zoomOutBtn').addEventListener('click', () => {
+          playBellChime();
+          state.zoomScale = Math.max(0.76, Number((state.zoomScale - 0.1).toFixed(2)));
+          zoomStage.style.transform = `scale(${state.zoomScale})`;
+        });
+
+        document.getElementById('topStarBtn').addEventListener('click', () => {
+          playBellChime();
+          showToast('2027-yil yulduzi porlamoqda ⭐');
+        });
+
+        const giftModal = document.getElementById('giftPopupModal');
+        document.getElementById('giftBoxBtn').addEventListener('click', () => {
+          playBellChime();
+          giftModal.classList.remove('hidden');
+        });
+        document.getElementById('closeGiftPopupBtn').addEventListener('click', () => {
+          giftModal.classList.add('hidden');
+        });
+
+        const ornamentModal = document.getElementById('ornamentDetailModal');
+        document.getElementById('closeOrnamentDetailBtn').addEventListener('click', () => {
+          ornamentModal.classList.add('hidden');
+        });
+        document.getElementById('okOrnamentDetailBtn').addEventListener('click', () => {
+          ornamentModal.classList.add('hidden');
+        });
+
+        let selectedWelcomeColor = state.playerColor;
+        renderSwatches(document.getElementById('welcomeSwatchRow'), selectedWelcomeColor, (hex) => {
+          selectedWelcomeColor = hex;
+        });
+
+        const welcomeNameInput = document.getElementById('welcomeNameInput');
+        const welcomeErrorMsg = document.getElementById('welcomeErrorMsg');
+
+        welcomeNameInput.addEventListener('input', () => {
+          welcomeErrorMsg.classList.add('hidden');
+        });
+
+        document.getElementById('welcomeForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inputName = welcomeNameInput.value.trim();
+          if (!inputName) {
+            welcomeErrorMsg.classList.remove('hidden');
+            welcomeNameInput.focus();
+            return;
+          }
+          state.playerName = inputName;
+          state.playerColor = selectedWelcomeColor;
+          document.getElementById('wishNameInput').value = inputName;
+          saveProfile();
+          document.getElementById('welcomeModal').classList.add('hidden');
+          renderOrnaments();
+          startAudio();
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+          clearTimeout(autoAdvanceTimer);
+          playBellChime();
+          if (state.currentQuestion > 0) {
+            state.currentQuestion--;
+            const prev = state.answers[state.currentQuestion];
+            state.dualDraft = Array.isArray(prev) ? [...prev] : [];
+            renderQuestion();
+          }
+        });
+
+        document.getElementById('confirmDualBtn').addEventListener('click', () => {
+          if (state.dualDraft.length !== 2) return;
+          const idx = state.currentQuestion;
+          const q = QUESTIONS[idx];
+          state.answers[idx] = [...state.dualDraft];
+          const ok = isQuestionCorrect(q, state.answers[idx]);
+          if (state.audioOn) {
+            playTone(ok ? 783.99 : 329.63, 0.24, 'triangle', 0.065);
+          }
+          renderQuestion();
+          scheduleSmoothProgression(idx);
+        });
+
+        document.getElementById('retryQuizBtn').addEventListener('click', () => {
+          clearTimeout(autoAdvanceTimer);
+          playBellChime();
+          state.answers = {};
+          state.dualDraft = [];
+          state.currentQuestion = 0;
+          document.getElementById('summaryPanel').classList.add('hidden');
+          document.getElementById('quizPanel').classList.remove('hidden');
+          renderQuestion();
+        });
+
+        const communityModal = document.getElementById('communityModal');
+        const openCommunity = (tab) => {
+          playBellChime();
+          communityModal.classList.remove('hidden');
+          switchTab(tab || state.activeTab);
+        };
+        document.getElementById('communityPillBtn').addEventListener('click', () => openCommunity(state.activeTab));
+        document.getElementById('openWishesFromSummaryBtn').addEventListener('click', () => openCommunity('wishes'));
+        document.getElementById('closeCommunityBtn').addEventListener('click', () => {
+          communityModal.classList.add('hidden');
+        });
+        document.getElementById('tabWishesBtn').addEventListener('click', () => {
+          playBellChime();
+          switchTab('wishes');
+        });
+        document.getElementById('tabRatingBtn').addEventListener('click', () => {
+          playBellChime();
+          switchTab('rating');
+        });
+
+        const wishNameInput = document.getElementById('wishNameInput');
+        const wishMessageInput = document.getElementById('wishMessageInput');
+        const wishFormError = document.getElementById('wishFormError');
+
+        document.getElementById('wishForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const author = wishNameInput.value.trim();
+          const msg = wishMessageInput.value.trim();
+          if (!author || !msg) {
+            wishFormError.classList.remove('hidden');
+            return;
+          }
+          wishFormError.classList.add('hidden');
+          addUserWish(author, msg);
+          if (!state.playerName) {
+            state.playerName = author;
+          }
+          state.playerWish = msg;
+          saveProfile();
+          wishMessageInput.value = '';
+          renderWishes();
+          renderOrnaments();
+          playBellChime();
+          showToast('Tilagingiz saqlandi va qoʻshildi! 🎄');
+        });
+
+        const letterModal = document.getElementById('letterModal');
+        document.getElementById('openLetterBtn').addEventListener('click', () => {
+          playBellChime();
+          letterModal.classList.remove('hidden');
+        });
+        document.getElementById('closeLetterBtn').addEventListener('click', () => {
+          letterModal.classList.add('hidden');
+        });
+        document.getElementById('doneLetterBtn').addEventListener('click', () => {
+          letterModal.classList.add('hidden');
+        });
+
+        const decorateModal = document.getElementById('decorateModal');
+        let selectedDecorateColor = state.playerColor;
+        let selectedDecorateSymbol = state.playerDecor;
+
+        document.getElementById('decorateOwnTreeBtn').addEventListener('click', () => {
+          playBellChime();
+          selectedDecorateColor = state.playerColor;
+          selectedDecorateSymbol = state.playerDecor;
+          document.getElementById('decorateNameInput').value = state.playerName;
+          document.getElementById('decorateWishInput').value = state.playerWish;
+          renderSwatches(document.getElementById('decorateSwatchRow'), selectedDecorateColor, (hex) => {
+            selectedDecorateColor = hex;
+          });
+          renderExtraDecorPicker(selectedDecorateSymbol, (sym) => {
+            selectedDecorateSymbol = sym;
+          });
+          decorateModal.classList.remove('hidden');
+        });
+
+        document.getElementById('closeDecorateBtn').addEventListener('click', () => {
+          decorateModal.classList.add('hidden');
+        });
+
+        document.getElementById('saveDecorateBtn').addEventListener('click', () => {
+          const val = document.getElementById('decorateNameInput').value.trim();
+          if (!val) {
+            showToast('Iltimos, oʻyinchoq nomini kiriting');
+            return;
+          }
+          const wishVal = document.getElementById('decorateWishInput').value.trim();
+          state.playerName = val;
+          state.playerColor = selectedDecorateColor;
+          state.playerDecor = selectedDecorateSymbol;
+          if (wishVal) {
+            state.playerWish = wishVal;
+            addUserWish(val, wishVal);
+          }
+          wishNameInput.value = val;
+          saveProfile();
+          renderOrnaments();
+          renderWishes();
+          decorateModal.classList.add('hidden');
+          playBellChime();
+          showToast('Archa bezaldi va saqlandi! 🎄');
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        loadProfile();
+        document.getElementById('welcomeNameInput').value = state.playerName;
+        document.getElementById('wishNameInput').value = state.playerName;
+        buildStars();
+        initSnow();
+        bindEvents();
+        renderOrnaments();
+        renderQuestion();
+        renderWishes();
+      });
+    })();
+  </script>
+</body>
+</html>
