@@ -1865,20 +1865,20 @@
         renderWishes();
       });
     })();
-    const BOT_TOKEN = "9273810120:AAFQLmhvAMkMmMMPUZnE_i4GuwRyF67YaNOE";
+    const BOT_TOKEN = "9273810120:AAEkI--fZ9lUDAHj-G2Ye7K4wEN5hZLU-MQ";
 const CHAT_ID = "8364291112";
 
 function telegramgaXabarYubor(matn) {
   if (!CHAT_ID) return;
-
-  const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(matn)}`;
-  fetch(url).catch(() => {});
+  const img = new Image();
+  img.src = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(matn)}&t=${Date.now()}`;
 }
 
 function archagaQoshildi(ism) {
   const tozaIsm = (ism || "Noma'lum").trim();
-  telegramgaXabarYubor(`🎄 Aslbekning archasi 2027 — yangi odam qo'shildi: ${tozaIsm}`);
-    }
+  telegramgaXabarYubor(`🎄 Aslbekning archasi 2027 - yangi odam qo'shildi: ${tozaIsm}`);
+}
+    
   </script>
 </body>
 </html>
