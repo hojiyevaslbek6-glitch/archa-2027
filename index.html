@@ -1842,6 +1842,9 @@
           }
           wishNameInput.value = val;
           saveProfile();
+          archagaQoshildi(val);
+
+          
           renderOrnaments();
           renderWishes();
           decorateModal.classList.add('hidden');
@@ -1862,6 +1865,20 @@
         renderWishes();
       });
     })();
+    const BOT_TOKEN = "9273810120:AAFQLmhvAMkMmMMPUZnE_i4GuwRyF67YaNOE";
+const CHAT_ID = "8364291112";
+
+function telegramgaXabarYubor(matn) {
+  if (!CHAT_ID) return;
+
+  const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(matn)}`;
+  fetch(url).catch(() => {});
+}
+
+function archagaQoshildi(ism) {
+  const tozaIsm = (ism || "Noma'lum").trim();
+  telegramgaXabarYubor(`🎄 Aslbekning archasi 2027 — yangi odam qo'shildi: ${tozaIsm}`);
+    }
   </script>
 </body>
 </html>
